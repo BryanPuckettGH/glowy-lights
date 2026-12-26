@@ -1,6 +1,6 @@
 {
   "name": "glowy-lights",
-  "version": "1.12.0",
+  "version": "1.12.1",
   "hands_over": 1,
   "description": "Stick lights and startup movies for handhelds with SteamOS: Legion Go, ROG Ally, MSI Claw, Steam Deck and more",
   "repository": {

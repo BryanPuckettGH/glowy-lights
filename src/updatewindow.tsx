@@ -4,6 +4,7 @@
 // come from strings, in the language of Steam.
 import { ConfirmModal, Focusable, showModal } from "@decky/ui";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { Funny } from "./funny";
 import { T } from "./strings";
 
 export type Change = { version: string; date?: string; changes: string[] };
@@ -34,7 +35,7 @@ const FIRST = 0; // Steam's number for "start at the top of the list"
 const DAY_MS = 24 * 3600 * 1000;
 
 /** What somebody said to a new version, kept by Steam for each app. */
-type Said = { skipped?: string; asked?: number };
+type Said = { skipped?: string; asked?: number; offered?: string };
 const key = (name: string) => `update-window:${name}`;
 const said = (name: string): Said => {
   try {
@@ -201,7 +202,7 @@ function UpdateWindow({ app, known, closeModal, close }: { app: UpdateApp; known
             {list.length ? <Changes list={list} /> : <div className="lu-dim">{W.noList}</div>}
           </>
         )}
-        {ready && <div className="lu-dim" style={{ marginTop: 10 }}>{W.choices}</div>}
+        {ready && <div className="lu-dim" style={{ marginTop: 10 }}>{busy ? <Funny /> : W.choices}</div>}
         {problem && <div className="lu-dim" style={{ color: "#ffa64d", marginTop: 10 }}>{problem}</div>}
       </Focusable>
     </ConfirmModal>
@@ -214,18 +215,19 @@ export function openUpdateWindow(app: UpdateApp, known?: Found) {
 }
 
 /** Opens the window by itself, for somebody who has just opened the app while `latest` is
- * there. Not for a version they skipped, and at most once a day, whatever they answered.
+ * there. Not for a version they skipped, and at most once a day for the same version. A newer
+ * one is offered at once: yesterday's "Later" was not about that one.
  * `still`: is the app still open, after GitHub was asked for the list of changes? */
 export async function offerUpdate(app: UpdateApp, latest: string, still: () => boolean) {
   const quiet = (version: string) => {
     const since = Date.now() - (said(app.name).asked ?? 0);
-    return isSkipped(app.name, version) || (since >= 0 && since < DAY_MS);
+    return isSkipped(app.name, version) || (said(app.name).offered === version && since >= 0 && since < DAY_MS);
   };
   if (quiet(latest)) return;
   try {
     const found = await app.check();
     if (!found.available || !found.latest || quiet(found.latest) || !still()) return;
-    note(app.name, { asked: Date.now() });
+    note(app.name, { asked: Date.now(), offered: found.latest });
     openUpdateWindow(app, found);
   } catch (e) {
     console.warn(`${app.name}: could not offer the update`, e);

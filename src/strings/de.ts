@@ -418,6 +418,21 @@ export const de: Strings = {
     update: (v) => `Auf ${v} aktualisieren`, updateKey: "Aktualisieren", busy: "Wird geladen…", later: "Später", again: "Noch einmal", close: "Schließen",
     skip: "Version überspringen",
     choices: "Später: Wir fragen morgen noch einmal. Überspringen: Ruhe bis zur nächsten Version.",
+    funny: [
+      "Unfug wird heruntergeladen…",
+      "Ein kleines Gebet an Gaben…",
+      "Daumen drücken, dass nichts explodiert…",
+      "Die Hamster füttern, die das Internet antreiben…",
+      "Der alten Version das Winken beibringen…",
+      "Wir zählen bis drei. So weit kam Valve nie…",
+      "Die Käfer höflich hinausbitten…",
+      "Aus- und wieder einschalten, nur schicker…",
+      "Den Staub aus dem Spielmodul pusten…",
+      "Gaben versprechen, endlich alle Spiele zu spielen…",
+    ],
+    slow: "Es dauert länger als sonst. Bitte warten und den Handheld anlassen.",
+    stuckTitle: "Das Update wurde nicht fertig",
+    stuck: (name) => `Decky hat ${name} nicht fertig installiert. Starte Steam neu und sieh nach, ob die App da ist. Wenn nicht, installiere sie noch einmal von github.com/BryanPuckettGH.`,
   },
 
   about: {

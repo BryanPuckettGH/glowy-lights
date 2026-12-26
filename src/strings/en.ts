@@ -420,6 +420,22 @@ export const en = {
     update: (v: string) => `Update to ${v}`, updateKey: "Update", busy: "Downloading…", later: "Later", again: "Try again", close: "Close",
     skip: "Skip this version",
     choices: "Later: we ask again tomorrow. Skip: quiet until the next version.",
+    /** While an update is installed, one after the other. No colon in them: Decky would cut them there. */
+    funny: [
+      "Downloading shenanigans…",
+      "Saying a little prayer to Gaben…",
+      "Crossing our fingers that this doesn't blow up…",
+      "Feeding the hamsters that run the internet…",
+      "Teaching the old version to wave goodbye…",
+      "Counting to three. Valve never got that far…",
+      "Asking the bugs to leave politely…",
+      "Turning it off and on again, but fancier…",
+      "Blowing the dust out of the cartridge…",
+      "Promising Gaben we will play our backlog…",
+    ],
+    slow: "This is taking longer than usual. Please wait and leave the handheld on.",
+    stuckTitle: "The update did not finish",
+    stuck: (name: string) => `Decky did not finish installing ${name}. Restart Steam and look if the app is there. If not, install it again from github.com/BryanPuckettGH.`,
   },
 
   about: {

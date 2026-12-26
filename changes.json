@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.12.1",
+    "date": "2026-12-26",
+    "changes": [
+      "The app finds new versions much sooner. Before, it could take hours, and even longer if your handheld sleeps a lot. When you open it and a new version is out, it asks right away, also if you said Later to an older one.",
+      "Updates are more fun now: while one is installed, you get silly lines instead of boring ones, like \"Downloading shenanigans\". You will see them from the next update on. If something really goes wrong, it still says so in plain words."
+    ]
+  },
+  {
     "version": "1.12.0",
     "date": "2026-12-26",
     "changes": [

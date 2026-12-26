@@ -13,6 +13,7 @@ import io
 import json
 import os
 import ssl
+import time
 import urllib.request
 import zipfile
 from dataclasses import dataclass
@@ -49,6 +50,8 @@ OTHERS = tuple(a for a in APPS.values() if a is not OURS)
 MAX_BYTES = 20_000_000
 # Decky's own Python may not know where the system keeps its certificates.
 CERTIFICATES = ("/etc/ssl/certs/ca-certificates.crt", "/etc/ssl/cert.pem")
+EVERY_S = 10 * 60      # GitHub itself needs up to 5 minutes to show a new version
+RETRY_S = 5            # right after sleep there is often no Wi-Fi yet
 NEEDED = ("main.py", "plugin.json", "package.json", "dist/index.js")
 
 
@@ -65,6 +68,17 @@ def parse(version):
 def newer(version, than):
     a, b = parse(version), parse(than)
     return bool(a and b and a > b)
+
+
+def due(seen):
+    """Is it time to ask GitHub again, when the app is opened? `seen` keeps `at`, when it was
+    asked last, and `failed`. The clock has to go on during sleep: with one that stands still,
+    a handheld that mostly sleeps would not hear of a new version for days."""
+    now, at = time.clock_gettime(time.CLOCK_BOOTTIME), seen["at"]
+    if at is not None and 0 <= now - at < (RETRY_S if seen.get("failed") else EVERY_S):
+        return False
+    seen["at"] = now
+    return True
 
 
 def _get(repo, path):

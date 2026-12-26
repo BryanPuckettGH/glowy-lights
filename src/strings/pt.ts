@@ -418,6 +418,21 @@ export const pt: Strings = {
     update: (v) => `Atualizar para ${v}`, updateKey: "Atualizar", busy: "Baixando…", later: "Mais tarde", again: "Tentar de novo", close: "Fechar",
     skip: "Pular esta versão",
     choices: "Mais tarde: perguntamos de novo amanhã. Pular: silêncio até a próxima versão.",
+    funny: [
+      "Baixando travessuras…",
+      "Fazendo uma oraçãozinha para o Gaben…",
+      "Cruzando os dedos para isso não explodir…",
+      "Alimentando os hamsters que movem a internet…",
+      "Ensinando a versão antiga a dar tchau…",
+      "Contando até três. A Valve nunca chegou tão longe…",
+      "Pedindo aos bugs que saiam, por favor…",
+      "Desligando e ligando de novo, só que com estilo…",
+      "Soprando a poeira do cartucho…",
+      "Prometendo ao Gaben jogar todos os jogos parados…",
+    ],
+    slow: "Está demorando mais que o normal. Espere e deixe o portátil ligado.",
+    stuckTitle: "A atualização não terminou",
+    stuck: (name) => `O Decky não terminou de instalar ${name}. Reinicie o Steam e veja se o aplicativo está lá. Se não, instale de novo em github.com/BryanPuckettGH.`,
   },
 
   about: {
